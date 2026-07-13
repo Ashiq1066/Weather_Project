@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+Weather Prediction System
+</title>
+
+
+<style>
+
+body{
+
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 80px;
+    background: #f2f7ff;
+
+}
+
+
+.container{
+
+    background: white;
+    width: 350px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+
+}
+
+
+input{
+
+    width: 250px;
+    padding: 10px;
+    font-size: 16px;
+
+}
+
+
+button{
+
+    padding: 12px 30px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+}
+
+
+button:hover{
+
+    background: #1976D2;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+🌤 Weather Prediction System
+</h1>
+
+
+<h3>
+Enter Your Location
+</h3>
+
+
+
+<form action="/predict" method="POST">
+
+
+<input
+
+type="text"
+
+name="location"
+
+placeholder="Enter City Name"
+
+required
+
+>
+
+
+<br><br>
+
+
+<button type="submit">
+
+Check Weather
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+// Notification Permission
+
+if(Notification.permission !== "granted"){
+
+    Notification.requestPermission();
+
+}
+
+
+
+// Every 5 Minutes Notification
+
+setInterval(function(){
+
+
+    if(Notification.permission === "granted"){
+
+
+        new Notification(
+
+            "Weather Update",
+
+            {
+
+            body:
+            "Next 30 minutes weather prediction is ready."
+
+            }
+
+        );
+
+
+    }
+
+
+},300000);
+
+
+
+</script>
+
+
+
+
+</body>
+
+
+</html>
