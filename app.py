@@ -3,7 +3,7 @@ import joblib
 import numpy as np
 import requests
 
-from tensorflow.keras.models import load_model
+
 
 from config import API_KEY
 
@@ -25,7 +25,7 @@ scaler = joblib.load("scaler.pkl")
 
 encoder = joblib.load("encoder.pkl")
 
-ann_model = load_model("ann_model.keras")
+
 
 
 
